@@ -1,7 +1,7 @@
 <table>
   <tr>
     <td align="left" width="150">
-      <img src="https://raw.githubusercontent.com/amin-abouee/apex-io/main/assets/apex_io.png" alt="apex-io logo" width="130" />
+      <img src="assets/apex_io.png" alt="apex-io logo" width="130" />
     </td>
     <td align="left" valign="middle">
       <h1>apex-io</h1>
