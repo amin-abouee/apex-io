@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: If you use apex-io in your research, please cite it as below.
+title: apex-io
+type: software
+authors:
+  - family-names: Abouee
+    given-names: Amin
+repository-code: https://github.com/amin-abouee/apex-io
+url: https://github.com/amin-abouee/apex-io
+license: Apache-2.0
+abstract: >-
+  A Rust library for reading and writing SLAM data: pose graphs (G2O, TORO, BAL),
+  ROS 1/2 bags and MCAP, Meta VRS, ASL and TUM trajectories, and dataset downloads.
+keywords:
+  - SLAM
+  - pose graph
+  - rosbag
+  - dataset I/O
