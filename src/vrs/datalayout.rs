@@ -371,31 +371,45 @@ impl<'a> LayoutWriter<'a> {
 
     scalar_setter!(
         /// Set a `uint8_t` field.
-        set_u8, u8, U8
+        set_u8,
+        u8,
+        U8
     );
     scalar_setter!(
         /// Set a `uint32_t` field.
-        set_u32, u32, U32
+        set_u32,
+        u32,
+        U32
     );
     scalar_setter!(
         /// Set an `int32_t` field.
-        set_i32, i32, I32
+        set_i32,
+        i32,
+        I32
     );
     scalar_setter!(
         /// Set a `uint64_t` field.
-        set_u64, u64, U64
+        set_u64,
+        u64,
+        U64
     );
     scalar_setter!(
         /// Set an `int64_t` field.
-        set_i64, i64, I64
+        set_i64,
+        i64,
+        I64
     );
     scalar_setter!(
         /// Set a `float` field.
-        set_f32, f32, F32
+        set_f32,
+        f32,
+        F32
     );
     scalar_setter!(
         /// Set a `double` field.
-        set_f64, f64, F64
+        set_f64,
+        f64,
+        F64
     );
 
     /// Set a `Bool` field.
@@ -527,31 +541,52 @@ impl<'a> LayoutView<'a> {
 
     scalar_getter!(
         /// Read a `uint8_t` field.
-        get_u8, u8, U8, 1
+        get_u8,
+        u8,
+        U8,
+        1
     );
     scalar_getter!(
         /// Read a `uint32_t` field.
-        get_u32, u32, U32, 4
+        get_u32,
+        u32,
+        U32,
+        4
     );
     scalar_getter!(
         /// Read an `int32_t` field.
-        get_i32, i32, I32, 4
+        get_i32,
+        i32,
+        I32,
+        4
     );
     scalar_getter!(
         /// Read a `uint64_t` field.
-        get_u64, u64, U64, 8
+        get_u64,
+        u64,
+        U64,
+        8
     );
     scalar_getter!(
         /// Read an `int64_t` field.
-        get_i64, i64, I64, 8
+        get_i64,
+        i64,
+        I64,
+        8
     );
     scalar_getter!(
         /// Read a `float` field.
-        get_f32, f32, F32, 4
+        get_f32,
+        f32,
+        F32,
+        4
     );
     scalar_getter!(
         /// Read a `double` field.
-        get_f64, f64, F64, 8
+        get_f64,
+        f64,
+        F64,
+        8
     );
 
     /// Read a `Bool` field.
