@@ -1,8 +1,8 @@
 //! Errors of the rosbag module.
 //!
 //! [`BagError`] is the root of the rosbag errors and the error of the
-//! container-agnostic facade ([`BagReader`](super::BagReader),
-//! [`BagWriter`](super::BagWriter), [`detect_kind`](super::detect_kind)).
+//! container-agnostic facade ([`BagReader`](crate::rosbag::BagReader),
+//! [`BagWriter`](crate::rosbag::BagWriter), [`detect_kind`](crate::rosbag::detect_kind)).
 //! Each submodule returns its own error, wrapped transparently here:
 //!
 //! - [`Ros1Error`]: ROS1 bag reader, writer and message codec.

@@ -19,4 +19,13 @@ ignore = [
     "RUSTSEC-2026-0368",
     "RUSTSEC-2026-0369",
     "RUSTSEC-2026-0429",
+    # RUSTSEC-2026-0545 / 0546 / 0547 / 0548 — further zip 8.6 issues (AES MAC check,
+    # symlink extract, legacy decoder preallocation, stream reader names). Same
+    # situation as above: zip is only in the lockfile through rerun's optional web
+    # viewer, which no feature of ours enables, and we never read zip archives.
+    # Re-evaluate when rerun moves to zip >= 9.0.5.
+    "RUSTSEC-2026-0545",
+    "RUSTSEC-2026-0546",
+    "RUSTSEC-2026-0547",
+    "RUSTSEC-2026-0548",
 ]
