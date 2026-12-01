@@ -1,12 +1,12 @@
 [package]
 name = "apex-io"
 version = "0.5.0"
-authors.workspace = true
-edition.workspace = true
-license.workspace = true
-repository.workspace = true
-homepage.workspace = true
-rust-version.workspace = true
+authors = ["Amin Abouee <amin.abouee@gmail.com>"]
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/amin-abouee/apex-io"
+homepage = "https://github.com/amin-abouee/apex-io"
+rust-version = "1.95"
 documentation = "https://docs.rs/apex-io"
 description = "I/O for SLAM data: pose graphs (G2O, TORO, BAL), ROS1/ROS2 bags and MCAP, Meta VRS, ASL and TUM trajectories, dataset downloads"
 readme = "README.md"
@@ -135,101 +135,109 @@ path = "tests/ros2_cdr_alignment_tests.rs"
 required-features = ["rosbag"]
 
 [dependencies]
-apex-manifolds.workspace = true
-nalgebra.workspace = true
-rayon.workspace = true
-thiserror.workspace = true
-tracing.workspace = true
-tracing-subscriber.workspace = true
-serde.workspace = true
-serde_json.workspace = true
-chrono.workspace = true
-toml.workspace = true
+apex-manifolds = "0.5.0"
+nalgebra = "0.35"
+rayon = "1.12"
+thiserror = "2.0.21"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = "0.4"
+toml = "1.2"
 
 [dependencies.apex-sensor-models]
-workspace = true
+version = "0.5.0"
 features = ["json"]
 optional = true
 
 [dependencies.clap]
-workspace = true
+version = "4.6"
+features = ["derive"]
 optional = true
 
 # Download helpers (ureq/bzip2/flate2/tar) — `download` feature, on by default.
 # bzip2 is shared with `rosbag` (ROS1 compression); either feature enables it.
 [dependencies.ureq]
-workspace = true
+version = "3.5"
 optional = true
 
 [dependencies.bzip2]
-workspace = true
+version = "0.6"
 optional = true
 
 [dependencies.flate2]
-workspace = true
+version = "1"
 optional = true
 
 [dependencies.tar]
-workspace = true
+version = "0.4"
 optional = true
 
 # ROS1/ROS2 bag I/O — `rosbag` feature, opt-in.
 [dependencies.serde_norway]
-workspace = true
+version = "0.9.42"
 optional = true
 
 [dependencies.byteorder]
-workspace = true
+version = "1.5"
 optional = true
 
 [dependencies.bytes]
-workspace = true
+version = "1.12"
+
 
 [dependencies.hex]
-workspace = true
+version = "0.4"
 optional = true
 
 [dependencies.image]
-workspace = true
+version = "0.25"
+
 
 [dependencies.rusqlite]
-workspace = true
+version = "0.41"
+features = ["bundled"]
 optional = true
 
 [dependencies.zstd]
-workspace = true
+version = "0.14"
 optional = true
 
 [dependencies.mcap]
-workspace = true
+version = "0.26"
 optional = true
 
 [dependencies.md5]
-workspace = true
+version = "0.8"
 optional = true
 
 [dependencies.crc32fast]
-workspace = true
+version = "1.5"
 optional = true
 
 [dependencies.lz4_flex]
-workspace = true
+version = "0.14"
+default-features = false
+features = ["std", "safe-decode", "safe-encode", "frame"]
 optional = true
 
 [dependencies.rerun]
-workspace = true
+version = "0.36.3"
+features = ["sdk"]
 optional = true
 
 [dependencies.rustdds]
-workspace = true
+version = "0.15"
 optional = true
 
 [dependencies.tokio]
-workspace = true
+version = "1"
+features = ["rt-multi-thread", "sync", "time", "macros", "signal"]
 optional = true
 
 [dependencies.futures]
-workspace = true
+version = "0.3"
 optional = true
 
 [features]
@@ -261,8 +269,8 @@ vrs = ["dep:zstd", "dep:lz4_flex", "dep:apex-sensor-models"]
 download = ["dep:ureq", "dep:bzip2", "dep:flate2", "dep:tar"]
 
 [dev-dependencies]
-criterion.workspace = true
-tempfile.workspace = true
+criterion = "0.8.2"
+tempfile = "3.27"
 
 [[bench]]
 name = "rosbag_bench"
@@ -276,5 +284,30 @@ path = "benches/vrs_bench.rs"
 harness = false
 required-features = ["vrs"]
 
-[lints]
-workspace = true
+[lints.rust]
+# The crate contains no unsafe code today; forbidding it keeps it that way.
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+# Library code logs through `tracing`; CLI bins in bin/ and a few test
+# diagnostics opt out file-by-file (user-facing console output is their job).
+print_stdout = "deny"
+print_stderr = "deny"
+dbg_macro = "deny"
+
+# Tests run under the release profile: large-fixture tests are far slower in
+# debug. `debug_assert!`/overflow checks are not exercised by `cargo test`.
+[profile.dev]
+split-debuginfo = "unpacked"
+debug = 1
+
+[profile.test]
+inherits = "release"
+split-debuginfo = "unpacked"
+debug = 1
+
+[profile.release]
+opt-level = 3
+lto = "thin"
