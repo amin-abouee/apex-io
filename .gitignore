@@ -14,4 +14,9 @@ book/
 # Local sibling-checkout patches (see CLAUDE.md); never committed.
 .cargo/config.toml
 
-.claude/settings.local.json
+# Local agent files (kept on disk, never versioned)
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.opencode/
