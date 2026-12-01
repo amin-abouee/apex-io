@@ -74,5 +74,4 @@ ignore = [
 unknown-registry = "deny"
 unknown-git = "deny"
 allow-registry = ["https://github.com/rust-lang/crates.io-index"]
-# Temporary: apex-sensor-models until it is on crates.io (see Cargo.toml).
-allow-git = ["https://github.com/amin-abouee/apex-sensor-models"]
+allow-git = []
