@@ -298,7 +298,6 @@ dependencies = [
  "apex-manifolds",
  "apex-sensor-models",
  "byteorder",
- "bytes",
  "bzip2",
  "chrono",
  "clap",

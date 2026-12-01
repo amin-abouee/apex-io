@@ -5,7 +5,6 @@ authors = ["Amin Abouee <amin.abouee@gmail.com>"]
 edition = "2024"
 license = "Apache-2.0"
 repository = "https://github.com/amin-abouee/apex-io"
-homepage = "https://github.com/amin-abouee/apex-io"
 rust-version = "1.95"
 documentation = "https://docs.rs/apex-io"
 description = "I/O for SLAM data: pose graphs (G2O, TORO, BAL), ROS1/ROS2 bags and MCAP, Meta VRS, ASL and TUM trajectories, dataset downloads"
@@ -187,9 +186,6 @@ optional = true
 [dependencies.byteorder]
 version = "1.5"
 optional = true
-
-[dependencies.bytes]
-version = "1.12"
 
 
 [dependencies.hex]
