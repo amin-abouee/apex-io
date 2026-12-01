@@ -1,0 +1,19 @@
+/target
+debug
+**/*.rs.bk
+*.pdb
+**/.DS_Store
+
+# Cargo.lock is tracked on purpose: the crate ships 12 binaries and CI keys
+# its cache on it.
+
+# Dataset files are managed by download_datasets, not committed.
+data/
+book/
+
+# Local sibling-checkout patches (see CLAUDE.md); never committed.
+.cargo/config.toml
+
+# Local agent files
+CLAUDE.md.local
+.claude/
