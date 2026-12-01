@@ -42,7 +42,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-apex-io = { version = "0.5", features = ["rosbag"] }
+apex-io = { version = "0.6", features = ["rosbag"] }
 ```
 
 ## What always works (no features)

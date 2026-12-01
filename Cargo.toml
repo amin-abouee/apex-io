@@ -1,6 +1,6 @@
 [package]
 name = "apex-io"
-version = "0.5.0"
+version = "0.6.0"
 authors = ["Amin Abouee <amin.abouee@gmail.com>"]
 edition = "2024"
 license = "Apache-2.0"
@@ -147,9 +147,9 @@ toml = "1.2"
 
 # apex-sensor-models is not on crates.io yet. `git` is used for local and CI builds;
 # `cargo publish` strips it and uses `version`. Drop `git`/`branch` (and the `allow-git`
-# entry in deny.toml) once 0.5.0 is published.
+# entry in deny.toml) once apex-sensor-models 0.6.0 is published.
 [dependencies.apex-sensor-models]
-version = "0.5.0"
+version = "0.6.0"
 git = "https://github.com/amin-abouee/apex-sensor-models"
 branch = "main"
 features = ["json"]

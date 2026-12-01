@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-02
+
+### Breaking
+- `vrs::imu_calibration`: `ImuRectification::parse` returns `ImuResult` instead of `vrs::Result`, and the `vrs`
+  feature now depends on `apex-sensor-models` (see Changed).
+
 ### Changed
 - `vrs::imu_calibration`: `ImuRectification` and `ImuChannelCalibration` now live in
   `apex_sensor_models::imu` and are re-exported here, so the `apex_io::vrs` paths still work. The `vrs` feature
@@ -324,8 +330,8 @@ and DDS feature set that was developed since v0.1.0.
 ## [0.1.0] - 2026-01-30
 
 Initial creation of the `apex-io` crate as part of the `apex-solver` workspace restructuring
-([apex-solver v1.1.0](../../CHANGELOG.md#110---2026-02-21)). Extracted from the monolithic
-`apex-solver` crate to be independently publishable and usable.
+([apex-solver v1.1.0](https://github.com/amin-abouee/apex-solver/blob/main/CHANGELOG.md#110---2026-02-21)).
+Extracted from the monolithic `apex-solver` crate to be independently publishable and usable.
 
 ### Added
 
@@ -351,4 +357,4 @@ Initial creation of the `apex-io` crate as part of the `apex-solver` workspace r
 
 ---
 
-*For the top-level apex-solver workspace changelog see [../../CHANGELOG.md](../../CHANGELOG.md)*
+*`apex-io` now lives in its own repository. For the apex-solver changelog see [CHANGELOG.md](https://github.com/amin-abouee/apex-solver/blob/main/CHANGELOG.md).*

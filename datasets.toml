@@ -1,4 +1,4 @@
-# Dataset registry for apex-solver
+# Dataset registry for apex-io
 #
 # All dataset metadata lives here — URLs, filenames, categories.
 # This file is embedded at compile time via include_str!() in utils.rs.

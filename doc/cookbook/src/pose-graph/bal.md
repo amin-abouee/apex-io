@@ -37,7 +37,7 @@ pub struct BalCamera {
 ```
 
 Rotation is the compact **axis-angle** representation (Bundler / `-Z` looking
-camera — see the camera cookbook's [BAL Pinhole](https://github.com/amin-abouee/apex-solver/blob/main/crates/apex-sensor-models/doc/cookbook/src/bal-pinhole.md) chapter for the projection math).
+camera — see the camera cookbook's [BAL Pinhole](https://github.com/amin-abouee/apex-sensor-models/blob/main/doc/cookbook/src/bal-pinhole.md) chapter for the projection math).
 
 ### `BalPoint`
 

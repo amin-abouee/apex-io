@@ -10,6 +10,20 @@
   </tr>
 </table>
 
+## What's new in 0.6.0 — Aria stereo and IMU, sensor-models
+
+- **Aria stereo pairs and valid IMU samples** — `AriaRecording::into_stereo_pairs(tolerance_ns)` yields the two
+  hardware-synchronized SLAM cameras as `StereoPair { left, right }` in time order, and
+  `AriaRecording::imu_samples(sensor)` keeps the samples the device flagged valid. Checked on all 23 LaMAria
+  training recordings.
+- **Factory IMU rectification** — `AriaRecording::imu_rectification(sensor)` reads the calibration from the VRS
+  `calib_json` tag and rectifies raw samples as `M⁻¹ (raw − bias)`, like the Project Aria tools.
+- **`vrs` now depends on [apex-sensor-models](https://github.com/amin-abouee/apex-sensor-models).**
+  `ImuRectification` and `ImuChannelCalibration` live there and are re-exported, so the `apex_io::vrs` paths
+  still work.
+- **Breaking:** `ImuRectification::parse` returns `ImuResult` instead of `vrs::Result`, and `VrsError` gains an
+  `Imu` variant (the enum is `#[non_exhaustive]`). See the [changelog](CHANGELOG.md).
+
 ## What's new in 0.5.0 — bags, VRS, error propagation
 
 - **One bag API** — `BagReader` / `BagWriter` over ROS1 `.bag`, ROS2 sqlite3 and MCAP, with a
@@ -89,19 +103,19 @@ the `ros2 bag` CLI.
 ```toml
 # Core: pose graphs + dataset registry (no bag I/O, no network)
 [dependencies]
-apex-io = "0.5.0"
+apex-io = "0.6.0"
 
 # With ROS1/ROS2 bag reading & writing (SQLite3 + MCAP, CDR, message types)
-apex-io = { version = "0.5.0", features = ["rosbag"] }
+apex-io = { version = "0.6.0", features = ["rosbag"] }
 
 # Without dataset auto-download (offline builds)
-apex-io = { version = "0.5.0", default-features = false }
+apex-io = { version = "0.6.0", default-features = false }
 
 # With Rerun visualization helpers
-apex-io = { version = "0.5.0", features = ["visualization"] }
+apex-io = { version = "0.6.0", features = ["visualization"] }
 
 # With live DDS topic subscription (requires a DDS runtime)
-apex-io = { version = "0.5.0", features = ["dds"] }
+apex-io = { version = "0.6.0", features = ["dds"] }
 ```
 
 | Feature | Default | Enables | Extra dependencies |
@@ -343,7 +357,7 @@ writer.close()?;
 Enable the `dds` feature and have a running ROS2 node on the same DDS domain.
 
 ```toml
-apex-io = { version = "0.5.0", features = ["dds"] }
+apex-io = { version = "0.6.0", features = ["dds"] }
 ```
 
 ### Subscribe to a single topic
@@ -819,7 +833,7 @@ logged by the caller that gives up on a read.
 ## Visualization Feature
 
 ```toml
-apex-io = { version = "0.5.0", features = ["visualization"] }
+apex-io = { version = "0.6.0", features = ["visualization"] }
 ```
 
 ```rust

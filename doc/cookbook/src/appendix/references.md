@@ -34,7 +34,7 @@
 
 ## Related Apex Solver books
 
-- [Apex Camera Models Cookbook](https://github.com/amin-abouee/apex-solver/blob/main/crates/apex-sensor-models/doc/cookbook/src/introduction.md)
+- [Apex Sensor Models Cookbook](https://github.com/amin-abouee/apex-sensor-models/blob/main/doc/cookbook/src/introduction.md)
   — projection models (incl. the BAL Pinhole chapter).
 - [Apex Manifolds Cookbook](https://github.com/amin-abouee/apex-solver/blob/main/crates/apex-manifolds/doc/cookbook/src/manifolds/conventions.md)
   — the `SE2` / `SE3` pose types that graph vertices hold.
