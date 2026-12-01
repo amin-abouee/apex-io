@@ -21,8 +21,7 @@ use tempfile::TempDir;
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 
 /// A machine-local dataset. Tests needing it skip when it is absent.
-const EUROC_MAV0: &str =
-    "/Volumes/External/Workspace/rust/apex-calibration/data/dataset-calib-imu1_1024_16/mav0";
+const EUROC_MAV0: &str = "data/euroc/mav0";
 
 macro_rules! require_dataset {
     ($path:expr) => {

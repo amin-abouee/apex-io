@@ -67,6 +67,6 @@ let graph = G2oLoader::load("data/odometry/2d/M3500.g2o")?;
 cargo install mdbook --locked
 cargo install mdbook-katex --locked
 
-mdbook serve crates/apex-io/doc/cookbook --open
-mdbook build crates/apex-io/doc/cookbook
+mdbook serve doc/cookbook --open
+mdbook build doc/cookbook
 ```

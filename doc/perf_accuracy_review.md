@@ -1,12 +1,12 @@
 # apex-io ROS1/ROS2/VRS: speed + accuracy review (verified)
 
-Status notes for the optimisation pass on `crates/apex-io` (branch
+Status notes for the optimisation pass on this crate (branch
 `feature/vrs-reader-writer`). Every claim in the first draft of this review
 was re-checked against the code and re-measured; this version records what
 held up, what did not, and what was done. Numbers come from the criterion
-benches in `crates/apex-io/benches/` (synthetic VIO-like fixture: 2 × 10 Hz
+benches in `benches/` (synthetic VIO-like fixture: 2 × 10 Hz
 320×240 cameras, 200 Hz IMU, 5 Hz 10k-point lidar, 20 s, ~48 MB per encoding)
-and from the real datasets under `/Volumes/External/datasets`.
+and from the real datasets under `/path/to/datasets`.
 
 ```bash
 cargo bench -p apex-io --features rosbag,vrs --bench rosbag_bench

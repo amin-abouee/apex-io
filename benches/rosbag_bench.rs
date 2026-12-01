@@ -10,7 +10,7 @@
 //! - `rosbag_transcode`— per-message ROS1 <-> CDR conversion
 //! - `real_mcap`       — the same operations on a real MCAP when
 //!   `APEX_BENCH_MCAP` points at one (e.g.
-//!   /Volumes/External/datasets/uzh_fpv/mcap/indoor_forward_3_snapdragon_with_gt.mcap)
+//!   /path/to/datasets/uzh_fpv/mcap/indoor_forward_3_snapdragon_with_gt.mcap)
 //!
 //! ```bash
 //! cargo bench -p apex-io --features rosbag --bench rosbag_bench

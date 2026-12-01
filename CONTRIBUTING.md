@@ -2,7 +2,7 @@
 
 apex-io reads and writes SLAM data: pose graphs (G2O, TORO, BAL), ROS 1/2 bags and
 MCAP, Meta VRS, ASL and TUM trajectories, plus dataset downloads. It was split out of the
-[apex-solver](https://github.com/amin-abouee/apex-solver) workspace with its full history.
+[apex-solver](https://github.com/amin-abouee/apex-solver) repository with its full history.
 
 By taking part you agree to the [Code of Conduct](CODE_OF_CONDUCT.md). Report security
 problems privately, as described in [SECURITY.md](SECURITY.md), not in a public issue.

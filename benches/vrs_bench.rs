@@ -8,7 +8,7 @@
 //!
 //! ```bash
 //! cargo bench -p apex-io --features vrs --bench vrs_bench
-//! APEX_BENCH_VRS=/Volumes/External/datasets/lamaria/test/sequence_1_18/raw_data/sequence_1_18.vrs \
+//! APEX_BENCH_VRS=/path/to/datasets/lamaria/test/sequence_1_18/raw_data/sequence_1_18.vrs \
 //!     cargo bench -p apex-io --features vrs --bench vrs_bench -- real_vrs
 //! ```
 

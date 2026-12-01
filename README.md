@@ -113,8 +113,8 @@ apex-io = { version = "0.5.0", features = ["dds"] }
 | `visualization` | ✗ | `to_rerun_*` conversions | `rerun` |
 | `dds` | ✗ | Live DDS subscription, `dds_multi_listener` binary | `rustdds`, `tokio`, `futures` |
 
-> **Note:** `apex-io` depends on `apex-manifolds` (for SE2/SE3 types). Both crates must be
-> available on crates.io. If you are using the workspace they are handled automatically.
+> **Note:** `apex-io` depends on `apex-manifolds` (for SE2/SE3 types), and on `apex-sensor-models`
+> when the `vrs` feature is on. Both are regular crates.io dependencies and are fetched automatically.
 
 ---
 

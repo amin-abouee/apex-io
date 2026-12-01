@@ -10,8 +10,8 @@ live DDS subscription, the dataset registry, and the CLI tools.
 cargo install mdbook --locked
 cargo install mdbook-katex --locked
 
-mdbook serve crates/apex-io/doc/cookbook --open   # live preview
-mdbook build crates/apex-io/doc/cookbook          # render to book/
+mdbook serve doc/cookbook --open   # live preview
+mdbook build doc/cookbook          # render to book/
 ```
 
 ## Contents

@@ -7,8 +7,9 @@ use apex_io::asl::{AslDataset, AslReader};
 use std::io::Write as _;
 use std::path::Path;
 
-const EUROC_MAV0: &str =
-    "/Volumes/External/Workspace/rust/apex-calibration/data/dataset-calib-imu1_1024_16/mav0";
+// EuRoC-style sequence (`mav0/`), place or symlink it under `data/` (gitignored); the tests
+// skip when it is absent.
+const EUROC_MAV0: &str = "data/euroc/mav0";
 
 type TestResult = Result<(), Box<dyn std::error::Error>>;
 
