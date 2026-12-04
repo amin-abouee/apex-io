@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-04
+
+### Changed
+- **Breaking (SemVer bump):** Updated `apex-manifolds` dependency from `0.5.0` to `0.6.0` and
+  `apex-sensor-models` dependency from `0.6.0` to `0.7.0` (`vrs` feature), matching the release
+  graph used by `apex-solver 1.7.0`.
+
+### Documentation
+- Updated cookbook chapters for VRS stereo pairing, factory IMU rectification, feature flags, and
+  hierarchical `BagError` handling.
+
 ## [0.6.0] - 2026-12-02
 
 ### Breaking
