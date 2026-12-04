@@ -112,12 +112,7 @@ fastest way to inspect a bag.
 
 ## Error model
 
-Everything returns `Result<_, BagError>`. `BagError` has constructor helpers for
-each failure class:
-
-`generic`, `writer`, `compression`, `invalid_message_data`,
-`cdr_deserialization`, `message_type_not_found`, `schema_validation`,
-`connection_not_found`, `connection_already_exists`, `invalid_qos_profile`.
+Everything returns `BagResult<T>` (`Result<T, BagError>`). `BagError` is a `#[non_exhaustive]` hierarchical error enum that wraps each backend's typed error transparently via `#[from]` (`Ros1Error`, `Ros2BagError`, `McapError`, `CdrError`, `PointCloudError`, `TranscodeError`, `DdsError` under `dds`, and `VrsError` under `vrs`) alongside structured facade variants (`BagNotFound`, `BagAlreadyExists`, `Io`, `NotABag`, `NoBagInDirectory`, `UnsupportedStorageFormat`, `VrsDisabled`, `Unsupported`, `TooManyConnections`, `UnknownHandle`, `ConnectionNotFound`, `VrsStreamTag`, `VrsNoDataFormat`, `VrsMalformedRecord`, `VrsRecordNotData`, `VrsTopicsAfterStart`). Leaf errors lift to `BagError` and `IoError` via `?` while preserving the full `Error::source()` chain.
 
 Aliases: `Result<T>`, `BagResult<T>`, `WriterResult<T>` (all
 `= Result<T, BagError>`).
