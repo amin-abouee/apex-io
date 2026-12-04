@@ -10,6 +10,12 @@
   </tr>
 </table>
 
+## What's new in 0.7.0 — dependency alignment with apex-manifolds 0.6.0
+
+- **Dependency & ecosystem alignment** — Bumps `apex-manifolds` to `0.6.0` and
+  `apex-sensor-models` (under the `vrs` feature) to `0.7.0` for compatibility with
+  `apex-solver 1.7.0`. See the [changelog](CHANGELOG.md).
+
 ## What's new in 0.6.0 — Aria stereo and IMU, sensor-models
 
 - **Aria stereo pairs and valid IMU samples** — `AriaRecording::into_stereo_pairs(tolerance_ns)` yields the two
@@ -103,19 +109,19 @@ the `ros2 bag` CLI.
 ```toml
 # Core: pose graphs + dataset registry (no bag I/O, no network)
 [dependencies]
-apex-io = "0.6.0"
+apex-io = "0.7.0"
 
 # With ROS1/ROS2 bag reading & writing (SQLite3 + MCAP, CDR, message types)
-apex-io = { version = "0.6.0", features = ["rosbag"] }
+apex-io = { version = "0.7.0", features = ["rosbag"] }
 
 # Without dataset auto-download (offline builds)
-apex-io = { version = "0.6.0", default-features = false }
+apex-io = { version = "0.7.0", default-features = false }
 
 # With Rerun visualization helpers
-apex-io = { version = "0.6.0", features = ["visualization"] }
+apex-io = { version = "0.7.0", features = ["visualization"] }
 
 # With live DDS topic subscription (requires a DDS runtime)
-apex-io = { version = "0.6.0", features = ["dds"] }
+apex-io = { version = "0.7.0", features = ["dds"] }
 ```
 
 | Feature | Default | Enables | Extra dependencies |
@@ -357,7 +363,7 @@ writer.close()?;
 Enable the `dds` feature and have a running ROS2 node on the same DDS domain.
 
 ```toml
-apex-io = { version = "0.6.0", features = ["dds"] }
+apex-io = { version = "0.7.0", features = ["dds"] }
 ```
 
 ### Subscribe to a single topic
@@ -833,7 +839,7 @@ logged by the caller that gives up on a read.
 ## Visualization Feature
 
 ```toml
-apex-io = { version = "0.6.0", features = ["visualization"] }
+apex-io = { version = "0.7.0", features = ["visualization"] }
 ```
 
 ```rust

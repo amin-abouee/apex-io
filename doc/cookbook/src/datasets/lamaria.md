@@ -55,10 +55,32 @@ while let Some(pair) = pairs.next() {
 ```
 
 The left and right SLAM cameras are hardware-synchronized, but their stamps differ by up to about 100 µs in
-either direction, so in a time-ordered merge the right frame of a pair can come first. `StereoPairer` pairs
-whichever arrives second; a left frame no right frame reaches is emitted alone and a right frame no left frame
-reaches is dropped, both counted (`unpaired_left`, `unpaired_right`). All 23 training recordings pair one to one.
-Use `capture_ns`, the integer stamp the ground truth and the LaMAria evaluation key on, not the record time.
+either direction, so in a time-ordered merge the right frame of a pair can come first. `StereoPairer` maintains
+single-slot `pending_left` and `pending_right` buffers and walks the merged stream:
+
+1. When a left frame arrives, if a held right frame satisfies $|t_L - t_R| \le \text{tolerance\_ns}$, emit the pair; otherwise drop the stale right frame (`unpaired_right += 1`) and hold the new left frame (emitting any previously held left frame alone with `unpaired_left += 1`).
+2. When a right frame arrives, if a held left frame satisfies $|t_L - t_R| \le \text{tolerance\_ns}$, emit the pair; otherwise emit the held left frame alone (`unpaired_left += 1`) and hold the new right frame (replacing and counting any older held right frame).
+3. At end-of-stream (`finish`), emit any remaining left frame alone and drop any remaining right frame.
+
+All 23 training recordings pair one to one (worst skew 95 µs). Use `capture_ns`, the integer stamp the ground truth and the LaMAria evaluation key on, not the record time.
+
+## Factory IMU rectification
+
+The VRS stream carries **raw** IMU samples; the LaMAria pipeline rectifies them against the factory calibration stored in each recording's `calib_json` tag:
+
+```rust
+use apex_io::vrs::aria::{AriaRecording, AriaSensor};
+
+let rec = AriaRecording::open("R_11_5cp.vrs")?;
+let rect = rec.imu_rectification(AriaSensor::ImuRight)?;
+for sample in rec.imu_samples(AriaSensor::ImuRight)? {
+    let acc_true = rect.accelerometer(sample.accel);
+    let gyro_true = rect.gyroscope(sample.gyro);
+    // rect.device_from_imu holds T_Device_Imu when present in calib_json
+}
+```
+
+`AriaRecording::imu_rectification` reads `calib_json` and delegates parsing and math to `apex_sensor_models::imu::{ImuRectification, ImuChannelCalibration}` (re-exported under `apex_io::vrs::imu_calibration`). Each channel models $\text{raw} = M \cdot \text{true} + b$, so rectification precomputes $M^{-1}$ and evaluates $\text{true} = M^{-1}(\text{raw} - b)$. Per-channel `time_offset_s` to the device clock is reported in `ImuChannelCalibration` without being applied to timestamps. A missing or unparseable calibration returns `VrsError::FactoryCalibration`; other IMU errors map to `VrsError::Imu`.
 
 ## Writing
 

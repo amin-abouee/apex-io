@@ -11,7 +11,7 @@ binaries. Bag handling, visualization, live DDS, and async ASL are opt-in.
 | `cli` | ✓ | CLI parsing for `download_datasets`, `bag_filter`, `bag_convert` | `clap` |
 | `rosbag` | ✗ | ROS1/ROS2 bag read/write (SQLite3 & MCAP storage, CDR, message types) and the `bag_info`, `bag_filter`, `bag_convert`, `extract_topic_data`, `write_dummy_bag` binaries | `rusqlite` (bundled SQLite), `mcap`, `zstd`, `lz4_flex`, `serde_norway`, `byteorder`, `hex`, `bzip2` |
 | `visualization` | ✗ | `to_rerun_*` conversions on `VertexSE2`/`VertexSE3`; solver visualization | `rerun` |
-| `vrs` | ✗ | Meta VRS / Project Aria reader and writer (`apex_io::vrs`), VRS as a `BagReader`/`BagWriter` container, and the `vrs_info`, `vrs_copy`, `vrs_dump` binaries | `zstd`, `lz4_flex` |
+| `vrs` | ✗ | Meta VRS / Project Aria reader and writer (`apex_io::vrs`), VRS as a `BagReader`/`BagWriter` container, factory IMU rectification, and the `vrs_info`, `vrs_copy`, `vrs_dump` binaries | `zstd`, `lz4_flex`, `apex-sensor-models` |
 | `dds` | ✗ | The `dds` module (`DdsSubscriber`, `DdsListener`, QoS mapping) and the `dds_multi_listener` binary | `rustdds`, `tokio`, `futures` |
 | `asl-async` | ✗ | Async ASL streaming | `tokio` |
 
@@ -42,7 +42,7 @@ In `Cargo.toml`:
 
 ```toml
 [dependencies]
-apex-io = { version = "0.6", features = ["rosbag"] }
+apex-io = { version = "0.7", features = ["rosbag"] }
 ```
 
 ## What always works (no features)
@@ -69,3 +69,5 @@ apex-io = { version = "0.6", features = ["rosbag"] }
 | `qos_mapping::{to_dds_reliability, to_dds_durability, to_dds_history}` | `dds` |
 | `dds_multi_listener` binary | `dds` |
 | `VertexSE2::to_rerun_position_3d`, `VertexSE3::to_rerun_transform` | `visualization` |
+| `apex_io::vrs` (`AriaRecording`, `StereoPairer`, `ImuRectification`, `VrsWriter`) | `vrs` |
+| `vrs_info`, `vrs_copy`, `vrs_dump` binaries | `vrs` |
