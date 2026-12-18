@@ -16,7 +16,7 @@ categories = ["parsing", "data-structures"]
 # and the `[[bin]]` targets below are the crate's public CLI surface.
 exclude = ["tests/", "benches/", "doc/", "data/", "examples/", "assets/"]
 
-# Build docs.rs with every feature so the rosbag, DDS and visualization APIs are visible.
+# Build docs.rs with every feature so the rosbag, DDS APIs are visible.
 [package.metadata.docs.rs]
 all-features = true
 
@@ -218,11 +218,6 @@ default-features = false
 features = ["std", "safe-decode", "safe-encode", "frame"]
 optional = true
 
-[dependencies.rerun]
-version = "0.36.3"
-features = ["sdk"]
-optional = true
-
 [dependencies.rustdds]
 version = "0.15"
 optional = true
@@ -240,7 +235,6 @@ optional = true
 default = ["download", "cli"]
 # CLI parsing for the clap-based bins. Opt-out with `--no-default-features`.
 cli = ["dep:clap"]
-visualization = ["dep:rerun"]
 dds = ["rosbag", "dep:rustdds", "dep:tokio", "dep:futures"]
 asl-async = ["dep:tokio"]
 # ROS1/ROS2 bag reading & writing (SQLite3 + MCAP, CDR, message catalog).

@@ -28,7 +28,7 @@
 
 - [Datasets & Downloads](./utils/datasets.md)
 - [CLI Tools](./utils/cli.md)
-- [Logging & Visualization](./utils/logging.md)
+- [Logging](./utils/logging.md)
 
 # Appendix
 

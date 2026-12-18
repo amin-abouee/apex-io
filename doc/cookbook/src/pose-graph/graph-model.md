@@ -43,8 +43,6 @@ pub struct VertexSE2 { pub id: usize, pub pose: SE2 }
 | `new(id, x, y, theta)` | Construct from planar pose. |
 | `from_vector(id, Vector3)` | Construct from `[x, y, theta]`. |
 | `id() / x() / y() / theta()` | Accessors (pose is an `apex_manifolds::se2::SE2`). |
-| `to_rerun_position_2d(scale) -> [f32; 2]` | 2D point for Rerun. |
-| `to_rerun_position_3d(scale, height) -> Vec3` | 3D point (feature `visualization`). |
 
 ### `VertexSE3`
 
@@ -58,7 +56,6 @@ pub struct VertexSE3 { pub id: usize, pub pose: SE3 }
 | `from_vector(id, [f64; 7])` | From `[tx, ty, tz, qx, qy, qz, qw]`. |
 | `from_translation_quaternion(id, Vector3, Quaternion)` | From raw quaternion. |
 | `id() / translation() / rotation() / x() / y() / z()` | Accessors. |
-| `to_rerun_transform(scale) -> (Vec3, Quat)` | 3D transform (feature `visualization`). |
 
 ## Edges
 
