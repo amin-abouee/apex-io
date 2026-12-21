@@ -35,7 +35,7 @@ impl G2oLoader {
         writeln!(
             file,
             "# Timestamp: {}",
-            chrono::Local::now().format("%Y-%m-%d %H:%M:%S")
+            jiff::Zoned::now().strftime("%Y-%m-%d %H:%M:%S")
         )?;
         writeln!(
             file,

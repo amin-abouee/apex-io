@@ -51,16 +51,12 @@ unsound = "workspace"
 # RustSec ignores already covered by cargo-audit live here too, since
 # cargo-deny keeps its own list (.cargo/audit.toml is not read).
 ignore = [
-    # RUSTSEC-2020-0016 — net2 deprecated (use socket2). Pulled in by rustdds -> mio 0.6
-    # for the opt-in `dds` feature only; no upstream release drops it yet.
-    { id = "RUSTSEC-2020-0016", reason = "opt-in dds feature via rustdds/mio 0.6, no upstream fix" },
     # RUSTSEC-2024-0436 — paste unmaintained, transitive via mcap (proc-macro,
-    # build time only, never shipped in a binary).
+    # build time only, never shipped in a binary). Every mcap release uses it.
     { id = "RUSTSEC-2024-0436", reason = "build-time proc-macro via mcap" },
-    # RUSTSEC-2026-0543 — chrono unmaintained; no maintained drop-in exists. We only
-    # format wall-clock timestamps (g2o/tum headers, logger, bag_info). Re-evaluate
-    # when a successor or a jiff/time port is worth the churn.
-    { id = "RUSTSEC-2026-0543", reason = "timestamp formatting only, no maintained drop-in yet" },
+    # RUSTSEC-2026-0543 — chrono unmaintained. Only rustdds (opt-in `dds`
+    # feature) still depends on it; every rustdds release does.
+    { id = "RUSTSEC-2026-0543", reason = "opt-in dds feature via rustdds, no upstream fix" },
 ]
 
 [sources]

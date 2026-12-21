@@ -843,7 +843,7 @@ logged by the caller that gives up on a read.
 | `tracing` | Structured logging |
 | `serde`, `serde_json` | Serialization |
 | `serde_norway` | YAML metadata parsing (ROS2 bags) |
-| `chrono` | Timestamps in file headers |
+| `jiff` | Timestamps in file headers |
 | `byteorder` | CDR byte-order handling |
 | `bytes` | Efficient byte buffers |
 | `hex` | Hex encoding for diagnostics |
