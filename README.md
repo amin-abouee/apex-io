@@ -117,9 +117,6 @@ apex-io = { version = "0.7.0", features = ["rosbag"] }
 # Without dataset auto-download (offline builds)
 apex-io = { version = "0.7.0", default-features = false }
 
-# With Rerun visualization helpers
-apex-io = { version = "0.7.0", features = ["visualization"] }
-
 # With live DDS topic subscription (requires a DDS runtime)
 apex-io = { version = "0.7.0", features = ["dds"] }
 ```
@@ -130,7 +127,6 @@ apex-io = { version = "0.7.0", features = ["dds"] }
 | `download` | ✓ | Dataset auto-download (`download_file`, `decompress_bzip2`, `extract_tar_gz`, `ensure_*_dataset` network fallback, `download_datasets` binary) | `ureq`, `bzip2`, `flate2`, `tar` |
 | `cli` | ✓ | CLI parsing for `download_datasets`, `bag_filter`, `bag_convert` | `clap` |
 | `rosbag` | ✗ | ROS1/ROS2 bag read/write, `bag_*` binaries | `rusqlite` (bundled SQLite), `mcap`, `zstd`, `lz4_flex`, `serde_norway`, `byteorder`, `hex`, `bzip2`, `md5`, `crc32fast` |
-| `visualization` | ✗ | `to_rerun_*` conversions | `rerun` |
 | `dds` | ✗ | Live DDS subscription, `dds_multi_listener` binary | `rustdds`, `tokio`, `futures` |
 
 > **Note:** `apex-io` depends on `apex-manifolds` (for SE2/SE3 types), and on `apex-sensor-models`
@@ -836,23 +832,6 @@ logged by the caller that gives up on a read.
 
 ---
 
-## Visualization Feature
-
-```toml
-apex-io = { version = "0.7.0", features = ["visualization"] }
-```
-
-```rust
-// SE2 vertex → Rerun types
-let pos_2d: [f32; 2] = vertex_se2.to_rerun_position_2d(scale);
-let pos_3d: Vec3     = vertex_se2.to_rerun_position_3d(scale, height);
-
-// SE3 vertex → Rerun types
-let (position, rotation): (Vec3, Quat) = vertex_se3.to_rerun_transform(scale);
-```
-
----
-
 ## Dependencies
 
 | Crate | Purpose |
@@ -864,7 +843,7 @@ let (position, rotation): (Vec3, Quat) = vertex_se3.to_rerun_transform(scale);
 | `tracing` | Structured logging |
 | `serde`, `serde_json` | Serialization |
 | `serde_norway` | YAML metadata parsing (ROS2 bags) |
-| `chrono` | Timestamps in file headers |
+| `jiff` | Timestamps in file headers |
 | `byteorder` | CDR byte-order handling |
 | `bytes` | Efficient byte buffers |
 | `hex` | Hex encoding for diagnostics |
@@ -874,7 +853,6 @@ let (position, rotation): (Vec3, Quat) = vertex_se3.to_rerun_transform(scale);
 | `mcap` | MCAP storage backend |
 | `clap` | CLI argument parsing |
 | `ureq` | Dataset download |
-| `rerun` | Visualization *(optional — `visualization` feature)* |
 | `rustdds`, `tokio`, `futures` | Live DDS subscription *(optional — `dds` feature)* |
 
 ---

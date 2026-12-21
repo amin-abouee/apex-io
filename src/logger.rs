@@ -42,8 +42,6 @@ where
         mut writer: tracing_subscriber::fmt::format::Writer<'_>,
         event: &tracing::Event<'_>,
     ) -> std::fmt::Result {
-        use chrono::Local;
-
         let metadata = event.metadata();
         let level = metadata.level();
 
@@ -56,7 +54,11 @@ where
             Level::TRACE => write!(writer, "\x1b[35mTRACE\x1b[0m ")?,
         }
 
-        write!(writer, "{} ", Local::now().format("%Y-%m-%d %H:%M:%S"))?;
+        write!(
+            writer,
+            "{} ",
+            jiff::Zoned::now().strftime("%Y-%m-%d %H:%M:%S")
+        )?;
 
         if *level == Level::DEBUG || *level == Level::TRACE {
             if let Some(file) = metadata.file() {

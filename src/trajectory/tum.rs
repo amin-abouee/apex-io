@@ -126,7 +126,11 @@ fn parse_nanos_timestamp(raw: &str, path: &Path, line: usize) -> Result<u64> {
 fn render_with(trajectory: &Trajectory, time: fn(u64) -> String) -> String {
     let mut out = String::with_capacity(trajectory.len() * 128);
     out.push_str("# trajectory written by apex-io\n");
-    let _ = writeln!(out, "# Timestamp: {}", chrono::Local::now());
+    let _ = writeln!(
+        out,
+        "# Timestamp: {}",
+        jiff::Zoned::now().strftime("%Y-%m-%d %H:%M:%S%.f %:z")
+    );
     out.push_str("# timestamp tx ty tz qx qy qz qw\n");
 
     for sample in trajectory.poses() {

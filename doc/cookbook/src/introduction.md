@@ -45,7 +45,6 @@ Five optional features gate heavier dependencies (full details in
 |---|---|---|
 | `rosbag` | ROS1/ROS2 bag & MCAP I/O, CDR codec, transcoding | `rusqlite`, `mcap`, `zstd`, `lz4_flex`, `serde_norway` |
 | `vrs` | Meta VRS / Project Aria reader & writer, factory IMU rectification | `zstd`, `lz4_flex`, `apex-sensor-models` |
-| `visualization` | `to_rerun_*` conversions on graph vertices | `rerun` |
 | `dds` | Live ROS2 subscription (`dds` module, `dds_multi_listener` bin) | `rustdds`, `tokio`, `futures` |
 | `asl-async` | Async ASL streaming | `tokio` |
 

@@ -47,7 +47,7 @@ Heavy dependencies stay opt-in:
 | `vrs` | off | `zstd`, `lz4_flex`, `apex-sensor-models` |
 | `download` | **on** | `ureq`, `bzip2`, `flate2`, `tar` |
 | `cli` | **on** | `clap` |
-| `visualization` / `dds` / `asl-async` | off | `rerun` / `rustdds`+`tokio` / `tokio` |
+| `dds` / `asl-async` | off | `rustdds`+`tokio` / `tokio` |
 
 Bins using `clap` need `required-features = ["cli"]`; bins touching `rosbag`/`vrs` need
 those features. When adding a dependency, check `cargo tree -e no-dev` and update

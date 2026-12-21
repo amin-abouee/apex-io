@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Breaking
+- The `visualization` feature, the `rerun` dependency and the `to_rerun_position_2d`,
+  `to_rerun_position_3d` and `to_rerun_transform` methods of the graph vertices are removed.
+  Convert `vertex.pose` to Rerun types where the visualization is.
+- `image` is built without its AVIF encoder.
+
+### Changed
+- `jiff` replaces `chrono` for timestamps, and `rustdds` is built without its `mio` 0.6 backend.
+  `net2` leaves the dependency tree; `chrono` remains only with the `dds` feature.
+
 ## [0.7.0] - 2026-12-04
 
 ### Changed

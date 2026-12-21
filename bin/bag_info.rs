@@ -17,7 +17,6 @@
 
 use apex_io::rosbag::transcode::{Dialect, dialect_of, plan_connections};
 use apex_io::rosbag::{BagError, BagKind, BagReader};
-use chrono::TimeZone;
 use std::env;
 use std::io::Write as _;
 use std::path::Path;
@@ -159,17 +158,31 @@ fn format_size(bytes: u64) -> String {
 fn format_timestamp(timestamp_ns: u64) -> String {
     let timestamp_s = (timestamp_ns / 1_000_000_000) as i64;
     let timestamp_ns_frac = (timestamp_ns % 1_000_000_000) as u32;
-    if let Some(datetime) = chrono::Utc
-        .timestamp_opt(timestamp_s, timestamp_ns_frac)
-        .single()
-    {
+    if let Ok(timestamp) = jiff::Timestamp::new(timestamp_s, timestamp_ns_frac as i32) {
         format!(
             "{} ({}.{:09})",
-            datetime.format("%b %e %Y %H:%M:%S%.9f"),
+            timestamp.strftime("%b %e %Y %H:%M:%S%.9f"),
             timestamp_s,
             timestamp_ns_frac
         )
     } else {
         format!("Invalid timestamp ({timestamp_s}.{timestamp_ns_frac:09})")
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::format_timestamp;
+
+    #[test]
+    fn timestamp_is_printed_in_utc_with_nanoseconds() {
+        assert_eq!(
+            format_timestamp(1_700_000_000_000_000_005),
+            "Nov 14 2023 22:13:20.000000005 (1700000000.000000005)"
+        );
+        assert_eq!(
+            format_timestamp(0),
+            "Jan  1 1970 00:00:00.000000000 (0.000000000)"
+        );
     }
 }

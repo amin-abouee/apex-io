@@ -30,13 +30,12 @@ allow = [
     "CC0-1.0",
     "Unlicense",
     # OSI-approved permissive data license covering Mozilla's CA certificate
-    # bundle shipped by webpki-roots (TLS roots for ureq dataset downloads
-    # and rerun's HTTP client). No copyleft obligations.
+    # bundle shipped by webpki-roots (TLS roots for ureq dataset downloads). No copyleft obligations.
     "CDLA-Permissive-2.0",
     # bzip2 0.6 -> libbz2-rs-sys (the pure-Rust bzip2 port) carries the
     # original bzip2 BSD-style license. Permissive, no copyleft.
     "bzip2-1.0.6",
-    # Boost Software License: permissive, via rerun -> xxhash-rust.
+    # Boost Software License: permissive.
     "BSL-1.0",
 ]
 # This crate is Apache-2.0; confidence threshold for license detection.
@@ -52,22 +51,12 @@ unsound = "workspace"
 # RustSec ignores already covered by cargo-audit live here too, since
 # cargo-deny keeps its own list (.cargo/audit.toml is not read).
 ignore = [
-    # RUSTSEC-2026-0195 / RUSTSEC-2026-0194 — quick-xml DoS in NsReader.
-    # Still in the lockfile through rerun's dependencies; the vulnerable namespace
-    # parsing is not exercised by our Rerun usage. Re-evaluate on quick-xml >= 0.41.
-    # (Mirrors .cargo/audit.toml.)
-    { id = "RUSTSEC-2026-0195", reason = "rerun-pinned quick-xml, vulnerable NsReader path not exercised" },
-    { id = "RUSTSEC-2026-0194", reason = "rerun-pinned quick-xml, duplicate-attr check path not exercised" },
-    # RUSTSEC-2020-0016 — net2 deprecated (use socket2). Pulled in by rustdds -> mio 0.6
-    # for the opt-in `dds` feature only; no upstream release drops it yet.
-    { id = "RUSTSEC-2020-0016", reason = "opt-in dds feature via rustdds/mio 0.6, no upstream fix" },
-    # RUSTSEC-2024-0436 — paste unmaintained, transitive via mcap/rerun (proc-macro,
-    # build time only, never shipped in a binary).
-    { id = "RUSTSEC-2024-0436", reason = "build-time proc-macro via mcap/rerun" },
-    # RUSTSEC-2026-0543 — chrono unmaintained; no maintained drop-in exists. We only
-    # format wall-clock timestamps (g2o/tum headers, logger, bag_info). Re-evaluate
-    # when a successor or a jiff/time port is worth the churn.
-    { id = "RUSTSEC-2026-0543", reason = "timestamp formatting only, no maintained drop-in yet" },
+    # RUSTSEC-2024-0436 — paste unmaintained, transitive via mcap (proc-macro,
+    # build time only, never shipped in a binary). Every mcap release uses it.
+    { id = "RUSTSEC-2024-0436", reason = "build-time proc-macro via mcap" },
+    # RUSTSEC-2026-0543 — chrono unmaintained. Only rustdds (opt-in `dds`
+    # feature) still depends on it; every rustdds release does.
+    { id = "RUSTSEC-2026-0543", reason = "opt-in dds feature via rustdds, no upstream fix" },
 ]
 
 [sources]

@@ -16,7 +16,7 @@ categories = ["parsing", "data-structures"]
 # and the `[[bin]]` targets below are the crate's public CLI surface.
 exclude = ["tests/", "benches/", "doc/", "data/", "examples/", "assets/"]
 
-# Build docs.rs with every feature so the rosbag, DDS and visualization APIs are visible.
+# Build docs.rs with every feature so the rosbag, DDS APIs are visible.
 [package.metadata.docs.rs]
 all-features = true
 
@@ -142,7 +142,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
 serde = { version = "1.0", features = ["derive"] }
 serde_json = "1.0"
-chrono = "0.4"
+jiff = "0.2"
 toml = "1.2"
 
 [dependencies.apex-sensor-models]
@@ -189,6 +189,9 @@ optional = true
 
 [dependencies.image]
 version = "0.25"
+# Every default format except AVIF, whose encoder pulls in the unmaintained paste.
+default-features = false
+features = ["rayon", "bmp", "dds", "exr", "ff", "gif", "hdr", "ico", "jpeg", "png", "pnm", "qoi", "tga", "tiff", "webp"]
 
 
 [dependencies.rusqlite]
@@ -218,13 +221,10 @@ default-features = false
 features = ["std", "safe-decode", "safe-encode", "frame"]
 optional = true
 
-[dependencies.rerun]
-version = "0.36.3"
-features = ["sdk"]
-optional = true
-
 [dependencies.rustdds]
 version = "0.15"
+# Drops the legacy mio 0.6 backend, which pulls in the unmaintained net2.
+default-features = false
 optional = true
 
 [dependencies.tokio]
@@ -240,7 +240,6 @@ optional = true
 default = ["download", "cli"]
 # CLI parsing for the clap-based bins. Opt-out with `--no-default-features`.
 cli = ["dep:clap"]
-visualization = ["dep:rerun"]
 dds = ["rosbag", "dep:rustdds", "dep:tokio", "dep:futures"]
 asl-async = ["dep:tokio"]
 # ROS1/ROS2 bag reading & writing (SQLite3 + MCAP, CDR, message catalog).
